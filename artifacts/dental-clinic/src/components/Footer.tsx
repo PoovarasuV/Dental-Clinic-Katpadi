@@ -9,12 +9,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <div className="bg-white rounded-lg p-1">
+            <div className="mb-6">
+              <div className="bg-white rounded-2xl p-3 inline-block shadow-lg">
                 <img
                   src={logoPath}
                   alt="Sai Kamatchi Dental Clinic"
-                  className="h-14 w-auto object-contain"
+                  className="h-24 w-auto object-contain"
                   data-testid="img-footer-logo"
                 />
               </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import {
   Phone,
@@ -15,6 +15,8 @@ import {
   Smile,
   Zap,
   ClipboardCheck,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -47,6 +49,64 @@ const services = [
   { title: "Scaling & Polishing", desc: "Deep cleaning for healthy gums.", icon: Zap },
   { title: "Complete Checkup", desc: "Comprehensive exam to prevent future issues.", icon: ClipboardCheck },
 ];
+
+const faqs = [
+  {
+    q: "What makes Sai Kamatchi Dental Clinic different from other clinics?",
+    a: "We are led by Dr. Sanjai, a specialist Consultant Endodontist with a Fellowship in Dental Surgery (FDS) and over 3,000 successful root canal treatments. Unlike general dental clinics, we bring specialist-level expertise directly to Vellore — so you don't have to travel far for high-quality, painless dental care.",
+  },
+  {
+    q: "Is root canal treatment painful?",
+    a: "No. Modern root canal treatment performed by our specialist is virtually painless. With advanced local anaesthesia and rotary endodontic techniques, most patients are surprised at how comfortable the procedure is — often comparing it to a simple filling.",
+  },
+  {
+    q: "How do I know if I need a root canal?",
+    a: "Common signs include persistent toothache, sensitivity to hot or cold that lingers, swelling or tenderness around the gum, tooth discolouration, or a recurring pimple on the gum. However, some infected teeth show no symptoms at all — which is why regular checkups are so important.",
+  },
+  {
+    q: "Do you offer dental implants, and how long do they last?",
+    a: "Yes, we offer full dental implant treatment. A titanium implant post is placed into the jaw and topped with a custom crown. With proper oral hygiene and regular checkups, dental implants can last a lifetime — making them the most permanent and natural-looking solution for missing teeth.",
+  },
+  {
+    q: "How often should I visit the dentist?",
+    a: "We recommend a dental checkup every 6 months. Regular visits allow us to catch small problems before they become large, expensive ones. Many conditions — including early gum disease and cavities — have no symptoms until they are advanced, making routine care essential.",
+  },
+  {
+    q: "Can I walk in without an appointment?",
+    a: "Yes, walk-ins are welcome at Sai Kamatchi Dental Clinic. However, calling ahead at 95009 91191 or booking through our website ensures you get the earliest available slot and minimises waiting time. We are open Monday to Saturday, 9:30 AM to 8:30 PM.",
+  },
+];
+
+function HomeFaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`rounded-2xl border transition-all duration-200 overflow-hidden ${open ? "border-primary/40 shadow-md" : "border-border"}`}>
+      <button
+        className="w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-foreground hover:bg-accent/30 transition-colors"
+        onClick={() => setOpen(!open)}
+        data-testid={`home-faq-${q.slice(0, 20).replace(/\s/g, "-")}`}
+      >
+        <span className="pr-4">{q}</span>
+        {open
+          ? <ChevronUp className="w-5 h-5 text-primary shrink-0" />
+          : <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />}
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden"
+          >
+            <p className="px-6 pb-5 text-muted-foreground leading-relaxed">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export default function Home() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -452,6 +512,40 @@ export default function Home() {
                 View Full Gallery <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── FAQ ─────────────────────────────────────────────────── */}
+      <section className="py-24 bg-card">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="max-w-3xl mx-auto"
+          >
+            <motion.div variants={fadeInUp} className="text-center mb-14">
+              <p className="text-secondary font-bold tracking-widest uppercase text-sm mb-2">
+                Got Questions?
+              </p>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                Everything you need to know before your visit. Can't find your answer? Call us directly at{" "}
+                <a href="tel:9500991191" className="text-primary font-semibold hover:underline">95009 91191</a>.
+              </p>
+            </motion.div>
+
+            <motion.div variants={stagger} className="space-y-3">
+              {faqs.map((item, i) => (
+                <motion.div key={i} variants={fadeInUp}>
+                  <HomeFaqItem q={item.q} a={item.a} />
+                </motion.div>
+              ))}
+            </motion.div>
           </motion.div>
         </div>
       </section>

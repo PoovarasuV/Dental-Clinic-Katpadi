@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import logoPath from "@assets/image_1781237674181.png";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "HOME", href: "/" },
+  { label: "ABOUT US", href: "/about" },
+  { label: "SERVICES", href: "/services" },
+  { label: "GALLERY", href: "/gallery" },
 ];
 
 export default function Navbar() {
@@ -52,30 +52,31 @@ export default function Navbar() {
       {/* Main nav */}
       <nav
         className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-white shadow-md py-2" : "bg-white/97 backdrop-blur-sm py-3"
+          isScrolled ? "bg-white shadow-md py-1" : "bg-white/97 backdrop-blur-sm py-2"
         }`}
       >
         <div className="container mx-auto px-4 flex justify-between items-center">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-0 cursor-pointer">
-            <img
-              src={logoPath}
-              alt="Sai Kamatchi Dental Clinic"
-              className="h-16 w-auto object-contain"
-              style={{ mixBlendMode: "multiply" }}
-              data-testid="img-logo"
-            />
+          {/* Logo — large, on white background patch so it always shows clearly */}
+          <Link href="/" className="flex items-center cursor-pointer">
+            <div className="bg-white rounded-xl px-2 py-1 shadow-sm border border-border">
+              <img
+                src={logoPath}
+                alt="Sai Kamatchi Dental Clinic"
+                className="h-20 w-auto object-contain"
+                data-testid="img-logo"
+              />
+            </div>
           </Link>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8 font-medium text-sm text-foreground">
+          <div className="hidden md:flex items-center gap-7 font-semibold text-[13px] tracking-wide text-foreground">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={`relative pb-1 transition-colors hover:text-primary ${
                   location === link.href
-                    ? "text-primary font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-secondary after:rounded-full"
+                    ? "text-primary after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-secondary after:rounded-full"
                     : ""
                 }`}
                 data-testid={`link-nav-${link.label.toLowerCase().replace(/\s/g, "-")}`}
@@ -84,8 +85,11 @@ export default function Navbar() {
               </Link>
             ))}
             <Link href="/#contact">
-              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold rounded-full px-6" data-testid="button-book-nav">
-                Book Appointment
+              <Button
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-full px-6 tracking-wide text-[13px]"
+                data-testid="button-book-nav"
+              >
+                BOOK APPOINTMENT
               </Button>
             </Link>
           </div>
@@ -102,12 +106,12 @@ export default function Navbar() {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="absolute top-full left-0 right-0 bg-white shadow-lg border-t py-4 px-6 flex flex-col gap-3 md:hidden">
+          <div className="absolute top-full left-0 right-0 bg-white shadow-lg border-t py-4 px-6 flex flex-col gap-3 md:hidden z-50">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`py-2 font-medium border-b border-border last:border-0 hover:text-primary ${
+                className={`py-2 font-bold text-sm tracking-wide border-b border-border last:border-0 hover:text-primary ${
                   location === link.href ? "text-primary" : ""
                 }`}
                 data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s/g, "-")}`}
@@ -116,8 +120,8 @@ export default function Navbar() {
               </Link>
             ))}
             <Link href="/#contact">
-              <Button className="w-full bg-secondary text-secondary-foreground mt-2" data-testid="button-book-mobile">
-                Book Appointment
+              <Button className="w-full bg-secondary text-secondary-foreground font-bold tracking-wide mt-2" data-testid="button-book-mobile">
+                BOOK APPOINTMENT
               </Button>
             </Link>
           </div>
