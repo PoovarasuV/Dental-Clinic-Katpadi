@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Phone, MapPin } from "lucide-react";
-import logoPath from "@assets/image_1781237674181.png";
+import logoPath from "@assets/Screenshot_2026-06-12_at_10,04,09_AM-Picsart-BackgroundRemover_1781238988041.png";
 
 export default function Footer() {
   return (
@@ -9,14 +9,26 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <div className="mb-6">
-              <div className="bg-white rounded-2xl p-3 inline-block shadow-lg">
+            <div className="mb-6 flex items-center gap-4">
+              <div className="bg-white rounded-2xl p-2 shadow-lg flex-shrink-0" style={{ width: 96, height: 96 }}>
                 <img
                   src={logoPath}
                   alt="Sai Kamatchi Dental Clinic"
-                  className="h-24 w-auto object-contain"
+                  className="w-full h-full object-contain"
+                  style={{ mixBlendMode: "multiply" }}
                   data-testid="img-footer-logo"
                 />
+              </div>
+              <div>
+                <p className="font-serif font-extrabold text-white text-base uppercase leading-tight tracking-wide">
+                  Sai Kamatchi
+                </p>
+                <p className="font-serif font-extrabold text-white text-base uppercase leading-tight tracking-wide">
+                  Dental Clinic
+                </p>
+                <p className="text-secondary text-[10px] font-semibold tracking-widest uppercase mt-1">
+                  Root Canal & Implant Centre
+                </p>
               </div>
             </div>
             <p className="text-gray-400 leading-relaxed max-w-sm text-sm">
@@ -68,6 +80,17 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <svg className="w-5 h-5 text-secondary shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>Mon – Sat: 9:30 AM – 8:30 PM</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-secondary shrink-0" />
+                <a
+                  href="https://maps.app.goo.gl/pUz34aEoywFQKQPR9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors underline underline-offset-2"
+                >
+                  View on Google Maps
+                </a>
               </li>
             </ul>
           </div>

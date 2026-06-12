@@ -9,11 +9,6 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-import clinicLobby from "@assets/image_1781237170602.png";
-import clinicTreatment from "@assets/image_1781237178533.png";
-import clinicDesk from "@assets/image_1781237164714.png";
-import clinicDesk2 from "@assets/image_1781237189027.png";
-
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
@@ -46,7 +41,7 @@ const services: ServiceData[] = [
     fullDesc: [
       "Root Canal Treatment (RCT) is a procedure to save a tooth that has been severely damaged by decay, disease, or injury. When the inner pulp of a tooth becomes infected, it must be removed to prevent the infection from spreading.",
       "At Sai Kamatchi Dental Clinic, Dr. Sanjai performs all root canals using advanced rotary endodontic systems, which are faster, safer, and far more comfortable than traditional techniques. With over 3000 successful cases, you are in exceptionally experienced hands.",
-      "Most treatments are completed in just one or two visits, and with modern local anaesthesia, the procedure is virtually painless. Post-treatment, the tooth is sealed with a crown to restore its full strength and function.",
+      "Most treatments are completed in just one or two visits, and with modern local anaesthesia, the procedure is virtually painless.",
     ],
     benefits: [
       "Saves your natural tooth — avoids extraction",
@@ -56,23 +51,14 @@ const services: ServiceData[] = [
       "Prevents spread of infection",
       "Restores full biting function",
     ],
-    image: clinicTreatment,
-    imageAlt: "Root Canal Treatment Room",
+    image: "https://images.unsplash.com/photo-1609840112990-4265448268d6?w=800&q=80",
+    imageAlt: "Root Canal Treatment",
     accentClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     accentBg: "bg-primary",
     faq: [
-      {
-        q: "Is root canal treatment painful?",
-        a: "No. With modern local anaesthesia, root canal treatment is no more painful than getting a regular filling. Most patients are surprised by how comfortable the procedure actually is. Dr. Sanjai uses the latest rotary techniques to make it as quick and painless as possible.",
-      },
-      {
-        q: "How many visits does a root canal take?",
-        a: "Most cases at our clinic are completed in 1 to 2 visits, depending on the severity of the infection. Single-visit root canals are possible for straightforward cases, while complex or infected teeth may require a second appointment.",
-      },
-      {
-        q: "Will I need a crown after root canal treatment?",
-        a: "Yes, in most cases a dental crown is recommended after RCT. The tooth becomes more brittle after the pulp is removed, so a crown protects it from cracking under biting pressure and restores its full appearance and function.",
-      },
+      { q: "Is root canal treatment painful?", a: "No. With modern local anaesthesia, root canal treatment is no more painful than getting a regular filling. Most patients are surprised by how comfortable the procedure actually is. Dr. Sanjai uses the latest rotary techniques to make it as quick and painless as possible." },
+      { q: "How many visits does a root canal take?", a: "Most cases at our clinic are completed in 1 to 2 visits, depending on the severity of the infection. Single-visit root canals are possible for straightforward cases, while complex or infected teeth may require a second appointment." },
+      { q: "Will I need a crown after root canal treatment?", a: "Yes, in most cases a dental crown is recommended after RCT. The tooth becomes more brittle after the pulp is removed, so a crown protects it from cracking under biting pressure and restores its full appearance and function." },
     ],
   },
   {
@@ -83,7 +69,7 @@ const services: ServiceData[] = [
     fullDesc: [
       "Dental implants are the gold standard for replacing one or more missing teeth. A small titanium post is surgically placed into the jawbone, where it fuses with the bone over time — acting as an artificial tooth root.",
       "Once the implant integrates, a custom-made porcelain crown is attached on top, giving you a tooth that looks, feels, and functions exactly like a natural tooth. Unlike dentures, implants are fixed in place — you never remove them.",
-      "Implants also preserve the jaw bone, which naturally deteriorates when a tooth is missing. This prevents the sunken facial appearance that often accompanies long-term tooth loss.",
+      "Implants also preserve the jaw bone, which naturally deteriorates when a tooth is missing, preventing the sunken facial appearance that accompanies long-term tooth loss.",
     ],
     benefits: [
       "Looks and feels completely natural",
@@ -93,23 +79,14 @@ const services: ServiceData[] = [
       "No impact on adjacent teeth",
       "Restores full chewing ability",
     ],
-    image: clinicLobby,
-    imageAlt: "Clinic Reception — Dental Implant Consultation",
+    image: "https://images.unsplash.com/photo-1588776814546-1ffbb043e2e9?w=800&q=80",
+    imageAlt: "Dental Implant Procedure",
     accentClass: "bg-blue-50 text-blue-700 border-blue-200",
     accentBg: "bg-blue-600",
     faq: [
-      {
-        q: "Are dental implants painful?",
-        a: "The implant procedure is performed under local anaesthesia, so you won't feel pain during surgery. There may be mild soreness and swelling for a few days after, which is easily managed with prescribed pain relief. Most patients find it far more comfortable than they expected.",
-      },
-      {
-        q: "How long do dental implants last?",
-        a: "With proper oral hygiene and regular dental checkups, dental implants can last a lifetime. The titanium post itself is permanent; the crown on top may need replacement after 10–15 years depending on wear.",
-      },
-      {
-        q: "Am I a candidate for dental implants?",
-        a: "Most adults with good general health and sufficient jawbone density are candidates for implants. Conditions like uncontrolled diabetes or heavy smoking can affect healing. Dr. Sanjai will assess your suitability with a thorough examination and X-rays.",
-      },
+      { q: "Are dental implants painful?", a: "The implant procedure is performed under local anaesthesia, so you won't feel pain during surgery. There may be mild soreness and swelling for a few days after, which is easily managed with prescribed pain relief." },
+      { q: "How long do dental implants last?", a: "With proper oral hygiene and regular dental checkups, dental implants can last a lifetime. The titanium post itself is permanent; the crown on top may need replacement after 10–15 years depending on wear." },
+      { q: "Am I a candidate for dental implants?", a: "Most adults with good general health and sufficient jawbone density are candidates for implants. Dr. Sanjai will assess your suitability with a thorough examination and X-rays." },
     ],
   },
   {
@@ -119,8 +96,8 @@ const services: ServiceData[] = [
     shortDesc: "Professional in-clinic whitening delivers dramatically brighter results in a single visit.",
     fullDesc: [
       "Professional teeth whitening is one of the quickest and most effective ways to transform your smile. Years of staining from coffee, tea, wine, and food can be removed in a single session at our clinic.",
-      "Unlike over-the-counter whitening strips and toothpastes, our professional-grade whitening agents penetrate the enamel to break down deep stains — delivering results that are far more dramatic and longer-lasting.",
-      "The procedure is completely safe for your enamel when performed by a dental professional. We customise the whitening shade to match your desired outcome, ensuring natural-looking results.",
+      "Unlike over-the-counter whitening strips, our professional-grade whitening agents penetrate the enamel to break down deep stains — delivering results that are far more dramatic and longer-lasting.",
+      "The procedure is completely safe for your enamel when performed by a dental professional. We customise the whitening shade to match your desired outcome.",
     ],
     benefits: [
       "Immediate, visible results in one visit",
@@ -130,23 +107,14 @@ const services: ServiceData[] = [
       "Long-lasting brightness with proper care",
       "Boosts confidence and appearance instantly",
     ],
-    image: clinicDesk,
-    imageAlt: "Consultation for Teeth Whitening",
+    image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=80",
+    imageAlt: "Teeth Whitening Bright Smile",
     accentClass: "bg-yellow-50 text-yellow-700 border-yellow-200",
     accentBg: "bg-secondary",
     faq: [
-      {
-        q: "How long does teeth whitening last?",
-        a: "Professional whitening results typically last 1 to 3 years, depending on your diet and oral hygiene habits. Avoiding staining foods and drinks (tea, coffee, red wine) and maintaining regular cleanings will significantly extend the results.",
-      },
-      {
-        q: "Is teeth whitening safe?",
-        a: "Yes, when performed by a qualified dental professional it is completely safe. We protect your gums and surrounding tissues during the procedure and use carefully calibrated concentrations of whitening agent to prevent sensitivity.",
-      },
-      {
-        q: "Will whitening work on crowns or veneers?",
-        a: "No — whitening agents only work on natural tooth enamel. If you have crowns, veneers, or bonding in your smile zone, whitening will create a mismatch. Dr. Sanjai will assess your situation and recommend the best approach during consultation.",
-      },
+      { q: "How long does teeth whitening last?", a: "Professional whitening results typically last 1 to 3 years, depending on your diet and oral hygiene habits. Avoiding staining foods and drinks (tea, coffee, red wine) and maintaining regular cleanings will significantly extend the results." },
+      { q: "Is teeth whitening safe?", a: "Yes, when performed by a qualified dental professional it is completely safe. We protect your gums and surrounding tissues during the procedure and use carefully calibrated concentrations of whitening agent to prevent sensitivity." },
+      { q: "Will whitening work on crowns or veneers?", a: "No — whitening agents only work on natural tooth enamel. If you have crowns, veneers, or bonding in your smile zone, whitening will create a mismatch. Dr. Sanjai will assess your situation and recommend the best approach." },
     ],
   },
   {
@@ -156,8 +124,8 @@ const services: ServiceData[] = [
     shortDesc: "Custom crowns protect weakened teeth; bridges fill gaps left by missing teeth beautifully.",
     fullDesc: [
       "Dental crowns are tooth-shaped caps placed over a damaged or weakened tooth to restore its shape, strength, and appearance. They are commonly used after root canal treatment, for cracked teeth, or for teeth with large fillings.",
-      "A dental bridge is used to replace one or more missing teeth by anchoring an artificial tooth to the adjacent natural teeth using crowns. The result is a fixed, natural-looking replacement that fills the gap seamlessly.",
-      "We use high-quality ceramic and zirconia materials that are custom colour-matched to blend perfectly with your natural teeth — giving you results that are both strong and virtually invisible.",
+      "A dental bridge replaces one or more missing teeth by anchoring an artificial tooth to the adjacent natural teeth using crowns. The result is a fixed, natural-looking replacement that fills the gap seamlessly.",
+      "We use high-quality ceramic and zirconia materials that are custom colour-matched to blend perfectly with your natural teeth.",
     ],
     benefits: [
       "Restores full tooth strength and function",
@@ -167,23 +135,14 @@ const services: ServiceData[] = [
       "Bridges fill gaps without implant surgery",
       "Durable — lasts 10–15+ years",
     ],
-    image: clinicTreatment,
-    imageAlt: "Crown and Bridge Treatment Room",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    imageAlt: "Dental Crown and Bridge",
     accentClass: "bg-purple-50 text-purple-700 border-purple-200",
     accentBg: "bg-purple-600",
     faq: [
-      {
-        q: "How many visits does a crown take?",
-        a: "A dental crown typically requires two visits. In the first, the tooth is prepared and a temporary crown is placed while your permanent crown is custom-fabricated. In the second visit (usually 1–2 weeks later), the permanent crown is fitted and cemented.",
-      },
-      {
-        q: "Is getting a crown painful?",
-        a: "The procedure is performed under local anaesthesia, so you won't feel pain. You may experience some sensitivity around the prepared tooth for a few days, but this settles quickly. The final crown should feel completely natural.",
-      },
-      {
-        q: "What is the difference between a crown and a bridge?",
-        a: "A crown covers a single existing tooth to protect or restore it. A bridge replaces a missing tooth by placing crowns on the teeth either side of the gap, with an artificial tooth (pontic) suspended between them to fill the space.",
-      },
+      { q: "How many visits does a crown take?", a: "A dental crown typically requires two visits. In the first, the tooth is prepared and a temporary crown is placed while your permanent crown is custom-fabricated. In the second visit, the permanent crown is fitted and cemented." },
+      { q: "Is getting a crown painful?", a: "The procedure is performed under local anaesthesia, so you won't feel pain. You may experience some sensitivity around the prepared tooth for a few days, but this settles quickly." },
+      { q: "What is the difference between a crown and a bridge?", a: "A crown covers a single existing tooth to protect or restore it. A bridge replaces a missing tooth by placing crowns on the teeth either side of the gap, with an artificial tooth suspended between them to fill the space." },
     ],
   },
   {
@@ -193,8 +152,8 @@ const services: ServiceData[] = [
     shortDesc: "Simple and surgical extractions performed with precision and minimal discomfort.",
     fullDesc: [
       "While we always aim to save teeth, there are situations where extraction is the safest option — severely decayed teeth beyond repair, impacted wisdom teeth, overcrowded teeth before orthodontic treatment, or teeth with advanced gum disease.",
-      "Dr. Sanjai performs both simple extractions (for visible teeth) and surgical extractions (for impacted or broken teeth below the gum line). Every extraction is carried out under local anaesthesia for a completely comfortable experience.",
-      "We provide thorough post-operative care instructions to ensure fast healing and minimise complications. If replacement is required after extraction, we offer implants and bridges as excellent long-term solutions.",
+      "Dr. Sanjai performs both simple extractions (for visible teeth) and surgical extractions (for impacted or broken teeth below the gum line). Every extraction is carried out under local anaesthesia.",
+      "We provide thorough post-operative care instructions to ensure fast healing and minimise complications.",
     ],
     benefits: [
       "Performed under local anaesthesia — pain-free",
@@ -204,23 +163,14 @@ const services: ServiceData[] = [
       "Post-op care guidance provided",
       "Replacement options available (implants, bridges)",
     ],
-    image: clinicDesk,
-    imageAlt: "Consultation for Extraction",
+    image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&q=80",
+    imageAlt: "Tooth Extraction Procedure",
     accentClass: "bg-red-50 text-red-700 border-red-200",
     accentBg: "bg-red-600",
     faq: [
-      {
-        q: "Is tooth extraction painful?",
-        a: "With local anaesthesia, you will not feel pain during the extraction — only some pressure. After the anaesthesia wears off, there may be mild soreness for 1–3 days, which is easily managed with over-the-counter pain medication.",
-      },
-      {
-        q: "How long does it take to heal after extraction?",
-        a: "The socket typically heals within 1–2 weeks. Initial clotting occurs within 24 hours, and gum tissue closes over the site in about 2 weeks. Complete bone healing takes a few months, but you can resume normal activities within 1–2 days.",
-      },
-      {
-        q: "What should I do after a tooth extraction?",
-        a: "Bite on the gauze provided for 30–45 minutes, avoid spitting or using straws for 24 hours (to protect the clot), eat soft foods, and avoid smoking. Take any prescribed medication as directed. We will give you full written aftercare instructions.",
-      },
+      { q: "Is tooth extraction painful?", a: "With local anaesthesia, you will not feel pain during the extraction — only some pressure. After the anaesthesia wears off, there may be mild soreness for 1–3 days, which is easily managed with over-the-counter pain medication." },
+      { q: "How long does it take to heal after extraction?", a: "The socket typically heals within 1–2 weeks. Initial clotting occurs within 24 hours, and gum tissue closes over the site in about 2 weeks. You can resume normal activities within 1–2 days." },
+      { q: "What should I do after a tooth extraction?", a: "Bite on the gauze provided for 30–45 minutes, avoid spitting or using straws for 24 hours, eat soft foods, and avoid smoking. Take any prescribed medication as directed." },
     ],
   },
   {
@@ -229,9 +179,9 @@ const services: ServiceData[] = [
     tagline: "Straighten Your Smile",
     shortDesc: "Metal and ceramic braces to progressively align teeth for a healthier, straighter smile.",
     fullDesc: [
-      "Orthodontic treatment corrects misaligned, crowded, or spaced teeth using braces that apply gentle, continuous pressure to guide teeth into their ideal positions over time. Beyond aesthetics, straighter teeth are also easier to clean and less prone to decay and gum disease.",
-      "We offer traditional metal braces (the most affordable and effective option) and tooth-coloured ceramic braces (more discreet) for patients who prefer less visible treatment. Both systems are highly effective for children, teenagers, and adults.",
-      "Treatment duration varies from 12 to 24 months depending on the complexity of the case. Regular monthly appointments allow Dr. Sanjai to monitor progress and make adjustments.",
+      "Orthodontic treatment corrects misaligned, crowded, or spaced teeth using braces that apply gentle, continuous pressure to guide teeth into their ideal positions over time.",
+      "We offer traditional metal braces (the most affordable and effective option) and tooth-coloured ceramic braces (more discreet) for patients who prefer less visible treatment.",
+      "Treatment duration varies from 12 to 24 months. Regular monthly appointments allow Dr. Sanjai to monitor progress and make adjustments.",
     ],
     benefits: [
       "Corrects crowding, spacing, and bite issues",
@@ -241,23 +191,14 @@ const services: ServiceData[] = [
       "Regular monitoring and adjustments",
       "Creates a lasting, confident smile",
     ],
-    image: clinicDesk2,
-    imageAlt: "Orthodontic Consultation",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
+    imageAlt: "Orthodontic Braces Treatment",
     accentClass: "bg-pink-50 text-pink-700 border-pink-200",
     accentBg: "bg-pink-600",
     faq: [
-      {
-        q: "How long does orthodontic treatment take?",
-        a: "Most cases take between 12 and 24 months, though simple cases can finish in as little as 6 months and complex ones may take up to 30 months. The duration depends on how much movement is required and how consistently you attend your adjustment appointments.",
-      },
-      {
-        q: "Do braces hurt?",
-        a: "You may experience some soreness for a few days after each adjustment as your teeth respond to the new pressure. This is normal and temporary. Over-the-counter pain relief and soft foods help during this period.",
-      },
-      {
-        q: "At what age should orthodontic treatment start?",
-        a: "Ideally, the first orthodontic assessment should happen around age 7–8, though treatment usually begins at 11–13 when most permanent teeth have erupted. Adults can also benefit greatly from braces — it is never too late to straighten your smile.",
-      },
+      { q: "How long does orthodontic treatment take?", a: "Most cases take between 12 and 24 months, though simple cases can finish in as little as 6 months and complex ones may take up to 30 months. The duration depends on how much movement is required." },
+      { q: "Do braces hurt?", a: "You may experience some soreness for a few days after each adjustment as your teeth respond to the new pressure. This is normal and temporary. Over-the-counter pain relief and soft foods help during this period." },
+      { q: "At what age should orthodontic treatment start?", a: "Ideally, the first orthodontic assessment should happen around age 7–8, though treatment usually begins at 11–13. Adults can also benefit greatly from braces — it is never too late to straighten your smile." },
     ],
   },
   {
@@ -266,9 +207,9 @@ const services: ServiceData[] = [
     tagline: "Deep Clean for Healthy Gums",
     shortDesc: "Professional cleaning removes tartar build-up and surface stains to protect gum health.",
     fullDesc: [
-      "Scaling and polishing is a professional dental cleaning procedure that goes far beyond what a regular toothbrush and floss can achieve. Over time, plaque hardens into tartar (calculus) which can only be removed with professional instruments.",
+      "Scaling and polishing is a professional dental cleaning procedure that goes far beyond what a regular toothbrush and floss can achieve. Over time, plaque hardens into tartar which can only be removed with professional instruments.",
       "During scaling, special ultrasonic and hand instruments are used to carefully remove tartar from above and below the gum line. Polishing then smooths the tooth surfaces, removes staining, and makes it harder for plaque to re-attach.",
-      "This procedure is the single most effective preventive measure against gum disease (periodontitis), which is the leading cause of tooth loss in adults. We recommend a professional cleaning every 6 months for optimal gum health.",
+      "This procedure is the single most effective preventive measure against gum disease, which is the leading cause of tooth loss in adults.",
     ],
     benefits: [
       "Removes hardened tartar that brushing cannot",
@@ -278,23 +219,14 @@ const services: ServiceData[] = [
       "Detects early signs of decay and gum issues",
       "Recommended every 6 months",
     ],
-    image: clinicTreatment,
-    imageAlt: "Scaling and Polishing Treatment",
+    image: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&q=80",
+    imageAlt: "Dental Scaling and Polishing",
     accentClass: "bg-teal-50 text-teal-700 border-teal-200",
     accentBg: "bg-teal-600",
     faq: [
-      {
-        q: "Is scaling and polishing painful?",
-        a: "Scaling is generally not painful, though you may feel some sensitivity if your gums are inflamed or if there is heavy tartar build-up near the gum line. We use ultrasonic scalers which are gentle and efficient. Local anaesthesia is available for particularly sensitive patients.",
-      },
-      {
-        q: "How often should I get scaling done?",
-        a: "We recommend professional scaling and polishing every 6 months for most patients. If you have a history of gum disease, smoke, or have diabetes, more frequent cleanings (every 3–4 months) may be recommended.",
-      },
-      {
-        q: "Will scaling damage my enamel or make teeth sensitive?",
-        a: "No — professional scaling performed by a trained dentist does not damage enamel. Some patients experience temporary sensitivity for a day or two after, particularly if gum disease was present. This settles quickly and is a sign of healthy healing.",
-      },
+      { q: "Is scaling and polishing painful?", a: "Scaling is generally not painful, though you may feel some sensitivity if your gums are inflamed or if there is heavy tartar build-up near the gum line. We use ultrasonic scalers which are gentle and efficient." },
+      { q: "How often should I get scaling done?", a: "We recommend professional scaling and polishing every 6 months for most patients. If you have a history of gum disease, smoke, or have diabetes, more frequent cleanings may be recommended." },
+      { q: "Will scaling damage my enamel or make teeth sensitive?", a: "No — professional scaling performed by a trained dentist does not damage enamel. Some patients experience temporary sensitivity for a day or two after, particularly if gum disease was present. This settles quickly." },
     ],
   },
   {
@@ -304,8 +236,8 @@ const services: ServiceData[] = [
     shortDesc: "Thorough examination to catch issues early and build a personalised care plan.",
     fullDesc: [
       "A complete dental checkup is the foundation of good oral health. Regular examinations allow us to detect problems in their earliest stages — when they are easiest and least expensive to treat.",
-      "During a checkup, Dr. Sanjai examines your teeth for cavities, evaluates your gum health, checks for signs of oral cancer, reviews your bite, and assesses any existing restorations. X-rays are taken when needed to reveal issues invisible to the naked eye.",
-      "You will receive a personalised oral hygiene plan, professional advice tailored to your specific needs, and a treatment roadmap if any issues are found. Prevention is always better and more affordable than cure.",
+      "During a checkup, Dr. Sanjai examines your teeth for cavities, evaluates your gum health, checks for signs of oral cancer, reviews your bite, and assesses any existing restorations.",
+      "You will receive a personalised oral hygiene plan and a treatment roadmap if any issues are found. Prevention is always better and more affordable than cure.",
     ],
     benefits: [
       "Early detection of cavities and gum disease",
@@ -315,23 +247,14 @@ const services: ServiceData[] = [
       "Saves money by preventing bigger problems",
       "Builds a long-term health partnership",
     ],
-    image: clinicLobby,
-    imageAlt: "Complete Dental Checkup — Reception and Waiting",
+    image: "https://images.unsplash.com/photo-1571942676516-bcab84649e44?w=800&q=80",
+    imageAlt: "Complete Dental Checkup Examination",
     accentClass: "bg-orange-50 text-orange-700 border-orange-200",
     accentBg: "bg-orange-600",
     faq: [
-      {
-        q: "How often should I have a dental checkup?",
-        a: "We recommend a checkup every 6 months for most patients. If you have a higher risk of dental problems (due to smoking, diabetes, or a history of decay or gum disease), more frequent visits may be recommended.",
-      },
-      {
-        q: "What happens during a dental checkup?",
-        a: "Dr. Sanjai will examine all your teeth for signs of decay, check your gum health, screen for oral cancer, review your bite and jaw joint, and assess any existing fillings or restorations. You will also receive an X-ray if required and a professional cleaning.",
-      },
-      {
-        q: "I have no pain — do I still need a checkup?",
-        a: "Absolutely. Many dental problems — including cavities, gum disease, and even early-stage oral cancer — cause no pain in their early stages. By the time you feel pain, the problem is usually more advanced. Regular checkups catch these issues early when treatment is simpler.",
-      },
+      { q: "How often should I have a dental checkup?", a: "We recommend a checkup every 6 months for most patients. If you have a higher risk of dental problems (due to smoking, diabetes, or a history of decay or gum disease), more frequent visits may be recommended." },
+      { q: "What happens during a dental checkup?", a: "Dr. Sanjai will examine all your teeth for signs of decay, check your gum health, screen for oral cancer, review your bite and jaw joint, and assess any existing fillings or restorations. You will also receive an X-ray if required." },
+      { q: "I have no pain — do I still need a checkup?", a: "Absolutely. Many dental problems — including cavities, gum disease, and even early-stage oral cancer — cause no pain in their early stages. By the time you feel pain, the problem is usually more advanced." },
     ],
   },
 ];
@@ -439,9 +362,7 @@ export default function ServicesPage() {
         <div className="container mx-auto px-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="space-y-6 max-w-2xl mx-auto">
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-serif font-bold">Ready to Book Your Appointment?</motion.h2>
-            <motion.p variants={fadeInUp} className="text-primary-foreground/80 text-lg">
-              Call us or visit the clinic — walk-ins welcome.
-            </motion.p>
+            <motion.p variants={fadeInUp} className="text-primary-foreground/80 text-lg">Call us or visit the clinic — walk-ins welcome.</motion.p>
             <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-4">
               <a href="tel:9500991191">
                 <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-full px-8 font-bold" data-testid="button-call-cta">
@@ -482,8 +403,15 @@ export default function ServicesPage() {
               data-testid="service-modal"
             >
               {/* Modal image header */}
-              <div className="relative h-56 md:h-72 overflow-hidden">
-                <img src={selected.image} alt={selected.imageAlt} className="w-full h-full object-cover" />
+              <div className="relative h-56 md:h-72 overflow-hidden bg-accent">
+                <img
+                  src={selected.image}
+                  alt={selected.imageAlt}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = "none";
+                  }}
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <button
                   onClick={() => setSelected(null)}
@@ -492,7 +420,7 @@ export default function ServicesPage() {
                 >
                   <X className="w-5 h-5" />
                 </button>
-                <div className="absolute bottom-5 left-6 right-6">
+                <div className="absolute bottom-5 left-6 right-14">
                   <p className="text-secondary text-xs font-bold tracking-widest uppercase mb-1">{selected.tagline}</p>
                   <h2 className="text-white font-serif font-bold text-2xl md:text-3xl">{selected.title}</h2>
                 </div>

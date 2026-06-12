@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoPath from "@assets/image_1781237674181.png";
+import logoPath from "@assets/Screenshot_2026-06-12_at_10,04,09_AM-Picsart-BackgroundRemover_1781238988041.png";
 
 const navLinks = [
   { label: "HOME", href: "/" },
@@ -56,15 +56,29 @@ export default function Navbar() {
         }`}
       >
         <div className="container mx-auto px-4 flex justify-between items-center">
-          {/* Logo — large, on white background patch so it always shows clearly */}
-          <Link href="/" className="flex items-center cursor-pointer">
-            <div className="bg-white rounded-xl px-2 py-1 shadow-sm border border-border">
+          {/* Logo + Clinic Name */}
+          <Link href="/" className="flex items-center gap-3 cursor-pointer group" data-testid="link-home-logo">
+            <div className="bg-white rounded-xl p-1 shadow-sm border border-border flex items-center justify-center overflow-hidden"
+              style={{ width: 76, height: 76 }}
+            >
               <img
                 src={logoPath}
-                alt="Sai Kamatchi Dental Clinic"
-                className="h-20 w-auto object-contain"
+                alt="Sai Kamatchi Dental Clinic Logo"
+                className="w-full h-full object-contain"
+                style={{ mixBlendMode: "multiply" }}
                 data-testid="img-logo"
               />
+            </div>
+            <div className="hidden sm:block">
+              <p className="font-serif font-extrabold text-primary text-[15px] leading-tight tracking-wide uppercase">
+                Sai Kamatchi
+              </p>
+              <p className="font-serif font-extrabold text-primary text-[15px] leading-tight tracking-wide uppercase">
+                Dental Clinic
+              </p>
+              <p className="text-[10px] text-secondary font-semibold tracking-widest uppercase mt-0.5">
+                Root Canal & Implant Centre
+              </p>
             </div>
           </Link>
 
