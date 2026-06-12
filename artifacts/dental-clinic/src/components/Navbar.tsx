@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
 import logoPath from "@assets/Screenshot_2026-06-12_at_10,04,09_AM-Picsart-BackgroundRemover_1781238988041.png";
 
 const navLinks = [
@@ -52,38 +53,35 @@ export default function Navbar() {
       {/* Main nav */}
       <nav
         className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-white shadow-md py-1" : "bg-white/97 backdrop-blur-sm py-2"
+          isScrolled ? "bg-white/98 shadow-md py-1 backdrop-blur-sm" : "bg-white py-2"
         }`}
       >
-        <div className="container mx-auto px-4 flex justify-between items-center">
+        <div className="container mx-auto px-4 flex justify-between items-center gap-4">
           {/* Logo + Clinic Name */}
-          <Link href="/" className="flex items-center gap-3 cursor-pointer group" data-testid="link-home-logo">
-            <div className="bg-white rounded-xl p-1 shadow-sm border border-border flex items-center justify-center overflow-hidden"
-              style={{ width: 76, height: 76 }}
-            >
-              <img
-                src={logoPath}
-                alt="Sai Kamatchi Dental Clinic Logo"
-                className="w-full h-full object-contain"
-                style={{ mixBlendMode: "multiply" }}
-                data-testid="img-logo"
-              />
-            </div>
-            <div className="hidden sm:block">
-              <p className="font-serif font-extrabold text-primary text-[15px] leading-tight tracking-wide uppercase">
+          <Link href="/" className="flex items-center gap-2 cursor-pointer group flex-shrink-0" data-testid="link-home-logo">
+            <motion.img
+              src={logoPath}
+              alt="Sai Kamatchi Dental Clinic Logo"
+              className="h-14 w-auto object-contain"
+              whileHover={{ scale: 1.07, rotate: -3 }}
+              transition={{ type: "spring", stiffness: 300 }}
+              data-testid="img-logo"
+            />
+            <div className="hidden sm:block leading-tight">
+              <p className="font-serif font-extrabold text-primary text-[14px] leading-snug tracking-wide uppercase">
                 Sai Kamatchi
               </p>
-              <p className="font-serif font-extrabold text-primary text-[15px] leading-tight tracking-wide uppercase">
+              <p className="font-serif font-extrabold text-primary text-[14px] leading-snug tracking-wide uppercase">
                 Dental Clinic
               </p>
-              <p className="text-[10px] text-secondary font-semibold tracking-widest uppercase mt-0.5">
+              <p className="text-[9px] text-secondary font-semibold tracking-widest uppercase">
                 Root Canal & Implant Centre
               </p>
             </div>
           </Link>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-7 font-semibold text-[13px] tracking-wide text-foreground">
+          <div className="hidden md:flex items-center gap-6 font-semibold text-[13px] tracking-wide text-foreground">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -99,18 +97,20 @@ export default function Navbar() {
               </Link>
             ))}
             <Link href="/#contact">
-              <Button
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-full px-6 tracking-wide text-[13px]"
-                data-testid="button-book-nav"
-              >
-                BOOK APPOINTMENT
-              </Button>
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                <Button
+                  className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold rounded-full px-5 tracking-wide text-[12px] whitespace-nowrap"
+                  data-testid="button-book-nav"
+                >
+                  BOOK APPOINTMENT
+                </Button>
+              </motion.div>
             </Link>
           </div>
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden text-primary"
+            className="md:hidden text-primary ml-auto"
             onClick={() => setMobileOpen(!mobileOpen)}
             data-testid="button-mobile-menu"
           >
@@ -119,27 +119,35 @@ export default function Navbar() {
         </div>
 
         {/* Mobile drawer */}
-        {mobileOpen && (
-          <div className="absolute top-full left-0 right-0 bg-white shadow-lg border-t py-4 px-6 flex flex-col gap-3 md:hidden z-50">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`py-2 font-bold text-sm tracking-wide border-b border-border last:border-0 hover:text-primary ${
-                  location === link.href ? "text-primary" : ""
-                }`}
-                data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s/g, "-")}`}
-              >
-                {link.label}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="absolute top-full left-0 right-0 bg-white shadow-lg border-t py-4 px-6 flex flex-col gap-3 md:hidden z-50"
+            >
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`py-2 font-bold text-sm tracking-wide border-b border-border last:border-0 hover:text-primary ${
+                    location === link.href ? "text-primary" : ""
+                  }`}
+                  data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s/g, "-")}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link href="/#contact">
+                <Button className="w-full bg-secondary text-secondary-foreground font-bold tracking-wide mt-2" data-testid="button-book-mobile">
+                  BOOK APPOINTMENT
+                </Button>
               </Link>
-            ))}
-            <Link href="/#contact">
-              <Button className="w-full bg-secondary text-secondary-foreground font-bold tracking-wide mt-2" data-testid="button-book-mobile">
-                BOOK APPOINTMENT
-              </Button>
-            </Link>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </>
   );

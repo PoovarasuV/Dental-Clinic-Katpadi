@@ -9,16 +9,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <div className="mb-6 flex items-center gap-4">
-              <div className="bg-white rounded-2xl p-2 shadow-lg flex-shrink-0" style={{ width: 96, height: 96 }}>
-                <img
-                  src={logoPath}
-                  alt="Sai Kamatchi Dental Clinic"
-                  className="w-full h-full object-contain"
-                  style={{ mixBlendMode: "multiply" }}
-                  data-testid="img-footer-logo"
-                />
-              </div>
+            <div className="mb-5 flex items-center gap-3">
+              <img
+                src={logoPath}
+                alt="Sai Kamatchi Dental Clinic"
+                className="h-16 w-auto object-contain"
+                data-testid="img-footer-logo"
+              />
               <div>
                 <p className="font-serif font-extrabold text-white text-base uppercase leading-tight tracking-wide">
                   Sai Kamatchi
@@ -26,7 +23,7 @@ export default function Footer() {
                 <p className="font-serif font-extrabold text-white text-base uppercase leading-tight tracking-wide">
                   Dental Clinic
                 </p>
-                <p className="text-secondary text-[10px] font-semibold tracking-widest uppercase mt-1">
+                <p className="text-secondary text-[9px] font-semibold tracking-widest uppercase mt-0.5">
                   Root Canal & Implant Centre
                 </p>
               </div>
