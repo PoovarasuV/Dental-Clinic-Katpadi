@@ -29,6 +29,8 @@ import clinicDesk from "@assets/image_1781237164714.png";
 import clinicLobby from "@assets/image_1781237170602.png";
 import clinicTreatment from "@assets/image_1781237178533.png";
 import clinicDesk2 from "@assets/image_1781237189027.png";
+import client1 from "@assets/image_1781241277210.png";
+import client2 from "@assets/image_1781241282851.png";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -542,6 +544,71 @@ export default function Home() {
                 View Full Gallery <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Our Clients ──────────────────────────────────────────── */}
+      <section className="py-24 bg-white overflow-hidden">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="text-center mb-14"
+          >
+            <motion.p variants={fadeInUp} className="text-secondary font-bold tracking-widest uppercase text-sm mb-2">
+              Happy Patients
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+              Our Clients
+            </motion.h2>
+            <motion.p variants={fadeInUp} className="text-muted-foreground max-w-xl mx-auto">
+              Real smiles, real results. We are proud to serve our patients and see them leave with confidence.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto"
+          >
+            {[
+              { src: client1, alt: "Happy patient with Dr. Sanjai", label: "Invisalign Treatment" },
+              { src: client2, alt: "Satisfied patients at Sai Kamatchi Dental Clinic", label: "Dental Treatment" },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                variants={fadeInUp}
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="group relative rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="w-full h-80 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  data-testid={`img-client-${i}`}
+                />
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <motion.div
+                  className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300"
+                >
+                  <div className="flex items-center gap-2 text-white">
+                    <div className="flex text-secondary">
+                      {[...Array(5)].map((_, j) => (
+                        <Star key={j} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
+                    <span className="text-sm font-semibold">{item.label}</span>
+                  </div>
+                </motion.div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
