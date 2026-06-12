@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Phone, MapPin } from "lucide-react";
+import { Phone, MapPin, Instagram } from "lucide-react";
 import logoPath from "@assets/Screenshot_2026-06-12_at_10,04,09_AM-Picsart-BackgroundRemover_1781238988041.png";
 
 export default function Footer() {
@@ -72,6 +72,17 @@ export default function Footer() {
                 <Phone className="w-5 h-5 text-secondary shrink-0" />
                 <a href="tel:9500991191" className="hover:text-secondary transition-colors">
                   95009 91191
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Instagram className="w-5 h-5 text-secondary shrink-0" />
+                <a
+                  href="https://www.instagram.com/skdc.15/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors"
+                >
+                  @skdc.15
                 </a>
               </li>
               <li className="flex items-center gap-3">

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Award, Users, Star, Stethoscope, BookOpen } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import clinicDesk from "@assets/image_1781237164714.png";
+import doctorProfile from "@assets/doctor-profile.png";
 import clinicLobby from "@assets/image_1781237170602.png";
 import clinicTreatment from "@assets/image_1781237178533.png";
 
@@ -115,8 +115,8 @@ export default function AboutPage() {
             >
               <div className="relative rounded-2xl overflow-hidden shadow-2xl z-10">
                 <img
-                  src={clinicDesk}
-                  alt="Dr. Sanjai Consultation Desk"
+                  src={doctorProfile}
+                  alt="Dr. Sanjai"
                   className="w-full h-auto object-cover"
                   data-testid="img-doctor-desk"
                 />

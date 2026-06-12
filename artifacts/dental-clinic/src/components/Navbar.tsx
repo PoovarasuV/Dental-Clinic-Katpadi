@@ -74,7 +74,7 @@ export default function Navbar() {
               <p className="font-serif font-extrabold text-primary text-[14px] leading-snug tracking-wide uppercase">
                 Dental Clinic
               </p>
-              <p className="text-[9px] text-secondary font-semibold tracking-widest uppercase">
+              <p className="text-[11px] text-secondary font-semibold tracking-widest uppercase">
                 Root Canal & Implant Centre
               </p>
             </div>
